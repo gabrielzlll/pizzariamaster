@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gerador de Certificados</title>
+
+<!-- FONTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET TOTAL */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+}
+
+/* =========================
+   LOGIN
+========================= */
+#login{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1400&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* ESCURECIMENTO */
+#login::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.45);
+}
+
+/* CARD LOGIN */
+#loginBox{
+    position:relative;
+    z-index:2;
+
+    width:320px;
+    padding:40px;
+
+    text-align:center;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+#loginBox h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+#login input{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:10px;
+
+    font-size:16px;
+    outline:none;
+}
+
+#login button{
+    width:100%;
+    margin-top:15px;
+
+    padding:14px;
+
+    border:none;
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+    color:white;
+
+    background: linear-gradient(90deg,#ff416c,#ff4b2b);
+
+    transition:0.3s;
+}
+
+#login button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px rgba(255,75,43,0.6);
+}
+
+/* =========================
+   SITE
+========================= */
+
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.topo{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+h1{
+    text-align:center;
+    color:#c40000;
+}
+
+.formulario{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+input{
+    flex:1;
+    min-width:250px;
+    padding:15px;
+    font-size:18px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:15px 25px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.btn-preview{background:#198754;color:white;}
+.btn-download{background:#c40000;color:white;}
+
+.preview{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:15px;
+}
+
+/* CERTIFICADO */
+.certificado-box{
+    position:relative;
+}
+
+.certificado-img{
+    width:100%;
+}
+
+/* NOME */
+.nome-aluno{
+    position:absolute;
+    top:57%;
+    left:50%;
+    transform:translateX(-50%);
+
+    font-size:42px;
+
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+
+    width:70%;
+    text-align:center;
+
+    color:#000;
+}
+
+/* INSTRUTORA */
+.instrutora{
+    position:absolute;
+    bottom:12%;
+    left:40%;
+    transform:translateX(-50%);
+
+    font-size:42px;
+
+    font-family:'Great Vibes', cursive;
+
+    color:#000;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    body{padding:10px;}
+    .nome-aluno{font-size:25px;}
+    .instrutora{font-size:25px;}
+    .formulario{flex-direction:column;}
+    button{width:100%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div id="loginBox">
+        <h2>Acesso Restrito</h2>
+        <input type="password" id="senha" placeholder="Digite a senha">
+        <button onclick="logar()">Entrar</button>
+    </div>
+</div>
+
+<!-- SISTEMA -->
+<div id="site" style="display:none;">
+
+<div class="container">
+
+    <div class="topo">
+
+        <h1>Gerador de Certificado</h1>
+
+        <div class="formulario">
+
+            <input type="text" id="nome" placeholder="Nome do participante">
+
+            <button class="btn-preview" onclick="preview()">Visualizar</button>
+
+            <button class="btn-download" onclick="download()">Download</button>
+
+        </div>
+
+    </div>
+
+    <div class="preview">
+
+        <div class="certificado-box" id="certificado">
+
+            <img src="certificado.png" class="certificado-img">
+
+            <div class="nome-aluno" id="nomePreview"></div>
+
+            <div class="instrutora">Camila Ramos</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// LOGIN
+function logar(){
+    const senha = document.getElementById("senha").value;
+
+    if(senha === "camilarh"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("site").style.display = "block";
+    } else {
+        alert("Senha incorreta!");
+    }
+}
+
+// PREVIEW
+function preview(){
+    const nome = document.getElementById("nome").value;
+    document.getElementById("nomePreview").innerText = nome;
+}
+
+// DOWNLOAD
+function download(){
+
+    preview();
+
+    html2canvas(document.querySelector("#certificado"), {
+        scale:3
+    }).then(canvas => {
+
+        const link = document.createElement("a");
+
+        const nome = document.getElementById("nome").value || "certificado";
+
+        link.download = "certificado-" + nome + ".png";
+
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    });
+
+}
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>
